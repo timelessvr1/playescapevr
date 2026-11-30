@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="[ESC]APE">
+<meta property="og:description" content="A free-to-play PvPvE extraction shooter for Meta Quest.">
+<meta property="og:image" content="https://playescapevr.com/img/hero-church.jpg">
+<title>[ESC]APE</title>
+<meta name="description" content="ESCAPE is a free-to-play PvPvE extraction shooter for Meta Quest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=VT323&display=swap">
+<style>
+/* Layout: a full-bleed sunset hero with the prison's block-letter ESCAPE sign, then the raid loop, the three maps, the Collapse, the hideout, what's next, the community, footer. One committed look: night, concrete, sodium-orange. */
+:root{
+  color-scheme: dark;
+  --night:#0d0f10;      /* page ground */
+  --concrete:#17191a;   /* raised bands */
+  --bone:#ebe5d9;       /* text */
+  --ash:#9b968c;        /* secondary text */
+  --sodium:#ff6b1f;     /* the accent: sodium lamps, the church sunset */
+  --line:#2a2d2e;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --crt:"VT323","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+a{color:var(--sodium)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--sodium);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--crt);font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sodium)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase}
+h3{font-size:1.6rem;text-transform:uppercase}
+p{margin:0;max-width:62ch}
+section{padding-block:clamp(56px,9vw,104px)}
+.band{background:var(--concrete);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.muted{color:var(--ash)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#200a04}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,16,.1) 0%,rgba(13,15,16,.2) 40%,rgba(13,15,16,.9) 86%,var(--night) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:0 clamp(40px,7vw,80px);display:grid;gap:20px;justify-items:start}
+.sign{width:min(640px,100%);height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.tag{font-size:clamp(1.1rem,2.2vw,1.3rem);max-width:46ch;color:var(--bone)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);text-transform:uppercase;font-size:1.15rem;letter-spacing:.03em;padding:12px 22px;border-radius:4px;text-decoration:none;border:2px solid var(--sodium)}
+.btn.solid{background:var(--sodium);color:#140600}
+.btn.ghost{color:var(--bone);border-color:var(--bone);background:rgba(13,15,16,.35)}
+.btn[aria-disabled="true"]{cursor:default}
+.chip{display:inline-block;font-family:var(--crt);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--sodium);color:var(--sodium);padding:2px 10px;border-radius:3px;background:rgba(13,15,16,.6)}
+
+/* the raid loop */
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.loop>div{display:grid;gap:10px;align-content:start;border-top:3px solid var(--sodium);padding-top:18px}
+.loop .n{font-family:var(--crt);font-size:1.4rem;color:var(--sodium)}
+.loop p{color:var(--ash)}
+@media (max-width:760px){.loop{grid-template-columns:1fr}}
+
+/* maps */
+.maps{display:grid;gap:clamp(48px,7vw,80px);margin-top:44px}
+.map{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,44px);align-items:center}
+.map:nth-child(even){grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.map:nth-child(even) .text{order:2}
+.map .text{display:grid;gap:12px;align-content:start}
+.map h3{font-size:clamp(2rem,4vw,2.8rem)}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+.shots img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:#000}
+.shots img:first-child{grid-row:span 2;aspect-ratio:auto}
+@media (max-width:760px){.map,.map:nth-child(even){grid-template-columns:1fr}.map:nth-child(even) .text{order:0}.shots img:first-child{aspect-ratio:3/2}}
+
+/* the collapse */
+.collapse{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.collapse figure{margin:0;background:#000;border:1px solid var(--line);border-radius:3px;display:flex;justify-content:center}
+.collapse figure img{max-height:460px;width:auto}
+@media (max-width:760px){.collapse{grid-template-columns:1fr}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.split p+p{margin-top:14px}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--ash);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{color:var(--bone);text-decoration:none}
+footer a:hover{color:var(--sodium)}
+.mail{font-family:var(--crt);font-size:1.2rem;color:var(--bone);user-select:all}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s ease}.btn:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="img/hero-church.jpg" alt="The church in Warchester at sunset">
+  <div class="wrap">
+    <span class="chip">Early Access · Coming soon to Meta Quest</span>
+    <h1 style="margin:0"><svg class="sign" viewBox="0 0 377 97" role="img" aria-label="[ESC]APE" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="377" height="97" rx="2" fill="#24272a"/><rect x="1.5" y="1.5" width="374" height="94" rx="1.5" fill="none" stroke="#3a3e42" stroke-width="1.5"/><rect x="15" y="15" width="10" height="10" fill="#5a5f63"/><rect x="12" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="20" width="10" height="2" fill="#7d8387"/><rect x="25" y="15" width="10" height="10" fill="#5a5f63"/><rect x="22" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="22" y="20" width="10" height="2" fill="#7d8387"/><rect x="35" y="15" width="10" height="10" fill="#5a5f63"/><rect x="32" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="32" y="20" width="10" height="2" fill="#7d8387"/><rect x="45" y="15" width="10" height="10" fill="#5a5f63"/><rect x="42" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="42" y="20" width="10" height="2" fill="#7d8387"/><rect x="55" y="15" width="10" height="10" fill="#5a5f63"/><rect x="52" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="52" y="20" width="10" height="2" fill="#7d8387"/><rect x="15" y="25" width="10" height="10" fill="#5a5f63"/><rect x="12" y="22" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="30" width="10" height="2" fill="#7d8387"/><rect x="15" y="35" width="10" height="10" fill="#5a5f63"/><rect x="12" y="32" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="40" width="10" height="2" fill="#7d8387"/><rect x="15" y="45" width="10" height="10" fill="#5a5f63"/><rect x="12" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="50" width="10" height="2" fill="#7d8387"/><rect x="25" y="45" width="10" height="10" fill="#5a5f63"/><rect x="22" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="22" y="50" width="10" height="2" fill="#7d8387"/><rect x="35" y="45" width="10" height="10" fill="#5a5f63"/><rect x="32" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="32" y="50" width="10" height="2" fill="#7d8387"/><rect x="45" y="45" width="10" height="10" fill="#5a5f63"/><rect x="42" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="42" y="50" width="10" height="2" fill="#7d8387"/><rect x="15" y="55" width="10" height="10" fill="#5a5f63"/><rect x="12" y="52" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="60" width="10" height="2" fill="#7d8387"/><rect x="15" y="65" width="10" height="10" fill="#5a5f63"/><rect x="12" y="62" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="70" width="10" height="2" fill="#7d8387"/><rect x="15" y="75" width="10" height="10" fill="#5a5f63"/><rect x="12" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="12" y="80" width="10" height="2" fill="#7d8387"/><rect x="25" y="75" width="10" height="10" fill="#5a5f63"/><rect x="22" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="22" y="80" width="10" height="2" fill="#7d8387"/><rect x="35" y="75" width="10" height="10" fill="#5a5f63"/><rect x="32" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="32" y="80" width="10" height="2" fill="#7d8387"/><rect x="45" y="75" width="10" height="10" fill="#5a5f63"/><rect x="42" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="42" y="80" width="10" height="2" fill="#7d8387"/><rect x="55" y="75" width="10" height="10" fill="#5a5f63"/><rect x="52" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="52" y="80" width="10" height="2" fill="#7d8387"/><rect x="85" y="15" width="10" height="10" fill="#5a5f63"/><rect x="82" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="82" y="20" width="10" height="2" fill="#7d8387"/><rect x="95" y="15" width="10" height="10" fill="#5a5f63"/><rect x="92" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="92" y="20" width="10" height="2" fill="#7d8387"/><rect x="105" y="15" width="10" height="10" fill="#5a5f63"/><rect x="102" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="102" y="20" width="10" height="2" fill="#7d8387"/><rect x="115" y="15" width="10" height="10" fill="#5a5f63"/><rect x="112" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="112" y="20" width="10" height="2" fill="#7d8387"/><rect x="75" y="25" width="10" height="10" fill="#5a5f63"/><rect x="72" y="22" width="10" height="10" fill="#b4b9bc"/><rect x="72" y="30" width="10" height="2" fill="#7d8387"/><rect x="75" y="35" width="10" height="10" fill="#5a5f63"/><rect x="72" y="32" width="10" height="10" fill="#b4b9bc"/><rect x="72" y="40" width="10" height="2" fill="#7d8387"/><rect x="85" y="45" width="10" height="10" fill="#5a5f63"/><rect x="82" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="82" y="50" width="10" height="2" fill="#7d8387"/><rect x="95" y="45" width="10" height="10" fill="#5a5f63"/><rect x="92" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="92" y="50" width="10" height="2" fill="#7d8387"/><rect x="105" y="45" width="10" height="10" fill="#5a5f63"/><rect x="102" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="102" y="50" width="10" height="2" fill="#7d8387"/><rect x="115" y="55" width="10" height="10" fill="#5a5f63"/><rect x="112" y="52" width="10" height="10" fill="#b4b9bc"/><rect x="112" y="60" width="10" height="2" fill="#7d8387"/><rect x="115" y="65" width="10" height="10" fill="#5a5f63"/><rect x="112" y="62" width="10" height="10" fill="#b4b9bc"/><rect x="112" y="70" width="10" height="2" fill="#7d8387"/><rect x="75" y="75" width="10" height="10" fill="#5a5f63"/><rect x="72" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="72" y="80" width="10" height="2" fill="#7d8387"/><rect x="85" y="75" width="10" height="10" fill="#5a5f63"/><rect x="82" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="82" y="80" width="10" height="2" fill="#7d8387"/><rect x="95" y="75" width="10" height="10" fill="#5a5f63"/><rect x="92" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="92" y="80" width="10" height="2" fill="#7d8387"/><rect x="105" y="75" width="10" height="10" fill="#5a5f63"/><rect x="102" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="102" y="80" width="10" height="2" fill="#7d8387"/><rect x="145" y="15" width="10" height="10" fill="#5a5f63"/><rect x="142" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="142" y="20" width="10" height="2" fill="#7d8387"/><rect x="155" y="15" width="10" height="10" fill="#5a5f63"/><rect x="152" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="152" y="20" width="10" height="2" fill="#7d8387"/><rect x="165" y="15" width="10" height="10" fill="#5a5f63"/><rect x="162" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="162" y="20" width="10" height="2" fill="#7d8387"/><rect x="175" y="15" width="10" height="10" fill="#5a5f63"/><rect x="172" y="12" width="10" height="10" fill="#b4b9bc"/><rect x="172" y="20" width="10" height="2" fill="#7d8387"/><rect x="135" y="25" width="10" height="10" fill="#5a5f63"/><rect x="132" y="22" width="10" height="10" fill="#b4b9bc"/><rect x="132" y="30" width="10" height="2" fill="#7d8387"/><rect x="135" y="35" width="10" height="10" fill="#5a5f63"/><rect x="132" y="32" width="10" height="10" fill="#b4b9bc"/><rect x="132" y="40" width="10" height="2" fill="#7d8387"/><rect x="135" y="45" width="10" height="10" fill="#5a5f63"/><rect x="132" y="42" width="10" height="10" fill="#b4b9bc"/><rect x="132" y="50" width="10" height="2" fill="#7d8387"/><rect x="135" y="55" width="10" height="10" fill="#5a5f63"/><rect x="132" y="52" width="10" height="10" fill="#b4b9bc"/><rect x="132" y="60" width="10" height="2" fill="#7d8387"/><rect x="135" y="65" width="10" height="10" fill="#5a5f63"/><rect x="132" y="62" width="10" height="10" fill="#b4b9bc"/><rect x="132" y="70" width="10" height="2" fill="#7d8387"/><rect x="145" y="75" width="10" height="10" fill="#5a5f63"/><rect x="142" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="142" y="80" width="10" height="2" fill="#7d8387"/><rect x="155" y="75" width="10" height="10" fill="#5a5f63"/><rect x="152" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="152" y="80" width="10" height="2" fill="#7d8387"/><rect x="165" y="75" width="10" height="10" fill="#5a5f63"/><rect x="162" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="162" y="80" width="10" height="2" fill="#7d8387"/><rect x="175" y="75" width="10" height="10" fill="#5a5f63"/><rect x="172" y="72" width="10" height="10" fill="#b4b9bc"/><rect x="172" y="80" width="10" height="2" fill="#7d8387"/><rect x="205" y="15" width="10" height="10" fill="#5e160f"/><rect x="202" y="12" width="10" height="10" fill="#c0392b"/><rect x="202" y="20" width="10" height="2" fill="#8e2318"/><rect x="215" y="15" width="10" height="10" fill="#5e160f"/><rect x="212" y="12" width="10" height="10" fill="#c0392b"/><rect x="212" y="20" width="10" height="2" fill="#8e2318"/><rect x="225" y="15" width="10" height="10" fill="#5e160f"/><rect x="222" y="12" width="10" height="10" fill="#c0392b"/><rect x="222" y="20" width="10" height="2" fill="#8e2318"/><rect x="195" y="25" width="10" height="10" fill="#5e160f"/><rect x="192" y="22" width="10" height="10" fill="#c0392b"/><rect x="192" y="30" width="10" height="2" fill="#8e2318"/><rect x="235" y="25" width="10" height="10" fill="#5e160f"/><rect x="232" y="22" width="10" height="10" fill="#c0392b"/><rect x="232" y="30" width="10" height="2" fill="#8e2318"/><rect x="195" y="35" width="10" height="10" fill="#5e160f"/><rect x="192" y="32" width="10" height="10" fill="#c0392b"/><rect x="192" y="40" width="10" height="2" fill="#8e2318"/><rect x="235" y="35" width="10" height="10" fill="#5e160f"/><rect x="232" y="32" width="10" height="10" fill="#c0392b"/><rect x="232" y="40" width="10" height="2" fill="#8e2318"/><rect x="195" y="45" width="10" height="10" fill="#5e160f"/><rect x="192" y="42" width="10" height="10" fill="#c0392b"/><rect x="192" y="50" width="10" height="2" fill="#8e2318"/><rect x="205" y="45" width="10" height="10" fill="#5e160f"/><rect x="202" y="42" width="10" height="10" fill="#c0392b"/><rect x="202" y="50" width="10" height="2" fill="#8e2318"/><rect x="215" y="45" width="10" height="10" fill="#5e160f"/><rect x="212" y="42" width="10" height="10" fill="#c0392b"/><rect x="212" y="50" width="10" height="2" fill="#8e2318"/><rect x="225" y="45" width="10" height="10" fill="#5e160f"/><rect x="222" y="42" width="10" height="10" fill="#c0392b"/><rect x="222" y="50" width="10" height="2" fill="#8e2318"/><rect x="235" y="45" width="10" height="10" fill="#5e160f"/><rect x="232" y="42" width="10" height="10" fill="#c0392b"/><rect x="232" y="50" width="10" height="2" fill="#8e2318"/><rect x="195" y="55" width="10" height="10" fill="#5e160f"/><rect x="192" y="52" width="10" height="10" fill="#c0392b"/><rect x="192" y="60" width="10" height="2" fill="#8e2318"/><rect x="235" y="55" width="10" height="10" fill="#5e160f"/><rect x="232" y="52" width="10" height="10" fill="#c0392b"/><rect x="232" y="60" width="10" height="2" fill="#8e2318"/><rect x="195" y="65" width="10" height="10" fill="#5e160f"/><rect x="192" y="62" width="10" height="10" fill="#c0392b"/><rect x="192" y="70" width="10" height="2" fill="#8e2318"/><rect x="235" y="65" width="10" height="10" fill="#5e160f"/><rect x="232" y="62" width="10" height="10" fill="#c0392b"/><rect x="232" y="70" width="10" height="2" fill="#8e2318"/><rect x="195" y="75" width="10" height="10" fill="#5e160f"/><rect x="192" y="72" width="10" height="10" fill="#c0392b"/><rect x="192" y="80" width="10" height="2" fill="#8e2318"/><rect x="235" y="75" width="10" height="10" fill="#5e160f"/><rect x="232" y="72" width="10" height="10" fill="#c0392b"/><rect x="232" y="80" width="10" height="2" fill="#8e2318"/><rect x="255" y="15" width="10" height="10" fill="#5e160f"/><rect x="252" y="12" width="10" height="10" fill="#c0392b"/><rect x="252" y="20" width="10" height="2" fill="#8e2318"/><rect x="265" y="15" width="10" height="10" fill="#5e160f"/><rect x="262" y="12" width="10" height="10" fill="#c0392b"/><rect x="262" y="20" width="10" height="2" fill="#8e2318"/><rect x="275" y="15" width="10" height="10" fill="#5e160f"/><rect x="272" y="12" width="10" height="10" fill="#c0392b"/><rect x="272" y="20" width="10" height="2" fill="#8e2318"/><rect x="285" y="15" width="10" height="10" fill="#5e160f"/><rect x="282" y="12" width="10" height="10" fill="#c0392b"/><rect x="282" y="20" width="10" height="2" fill="#8e2318"/><rect x="255" y="25" width="10" height="10" fill="#5e160f"/><rect x="252" y="22" width="10" height="10" fill="#c0392b"/><rect x="252" y="30" width="10" height="2" fill="#8e2318"/><rect x="295" y="25" width="10" height="10" fill="#5e160f"/><rect x="292" y="22" width="10" height="10" fill="#c0392b"/><rect x="292" y="30" width="10" height="2" fill="#8e2318"/><rect x="255" y="35" width="10" height="10" fill="#5e160f"/><rect x="252" y="32" width="10" height="10" fill="#c0392b"/><rect x="252" y="40" width="10" height="2" fill="#8e2318"/><rect x="295" y="35" width="10" height="10" fill="#5e160f"/><rect x="292" y="32" width="10" height="10" fill="#c0392b"/><rect x="292" y="40" width="10" height="2" fill="#8e2318"/><rect x="255" y="45" width="10" height="10" fill="#5e160f"/><rect x="252" y="42" width="10" height="10" fill="#c0392b"/><rect x="252" y="50" width="10" height="2" fill="#8e2318"/><rect x="265" y="45" width="10" height="10" fill="#5e160f"/><rect x="262" y="42" width="10" height="10" fill="#c0392b"/><rect x="262" y="50" width="10" height="2" fill="#8e2318"/><rect x="275" y="45" width="10" height="10" fill="#5e160f"/><rect x="272" y="42" width="10" height="10" fill="#c0392b"/><rect x="272" y="50" width="10" height="2" fill="#8e2318"/><rect x="285" y="45" width="10" height="10" fill="#5e160f"/><rect x="282" y="42" width="10" height="10" fill="#c0392b"/><rect x="282" y="50" width="10" height="2" fill="#8e2318"/><rect x="255" y="55" width="10" height="10" fill="#5e160f"/><rect x="252" y="52" width="10" height="10" fill="#c0392b"/><rect x="252" y="60" width="10" height="2" fill="#8e2318"/><rect x="255" y="65" width="10" height="10" fill="#5e160f"/><rect x="252" y="62" width="10" height="10" fill="#c0392b"/><rect x="252" y="70" width="10" height="2" fill="#8e2318"/><rect x="255" y="75" width="10" height="10" fill="#5e160f"/><rect x="252" y="72" width="10" height="10" fill="#c0392b"/><rect x="252" y="80" width="10" height="2" fill="#8e2318"/><rect x="315" y="15" width="10" height="10" fill="#5e160f"/><rect x="312" y="12" width="10" height="10" fill="#c0392b"/><rect x="312" y="20" width="10" height="2" fill="#8e2318"/><rect x="325" y="15" width="10" height="10" fill="#5e160f"/><rect x="322" y="12" width="10" height="10" fill="#c0392b"/><rect x="322" y="20" width="10" height="2" fill="#8e2318"/><rect x="335" y="15" width="10" height="10" fill="#5e160f"/><rect x="332" y="12" width="10" height="10" fill="#c0392b"/><rect x="332" y="20" width="10" height="2" fill="#8e2318"/><rect x="345" y="15" width="10" height="10" fill="#5e160f"/><rect x="342" y="12" width="10" height="10" fill="#c0392b"/><rect x="342" y="20" width="10" height="2" fill="#8e2318"/><rect x="355" y="15" width="10" height="10" fill="#5e160f"/><rect x="352" y="12" width="10" height="10" fill="#c0392b"/><rect x="352" y="20" width="10" height="2" fill="#8e2318"/><rect x="315" y="25" width="10" height="10" fill="#5e160f"/><rect x="312" y="22" width="10" height="10" fill="#c0392b"/><rect x="312" y="30" width="10" height="2" fill="#8e2318"/><rect x="315" y="35" width="10" height="10" fill="#5e160f"/><rect x="312" y="32" width="10" height="10" fill="#c0392b"/><rect x="312" y="40" width="10" height="2" fill="#8e2318"/><rect x="315" y="45" width="10" height="10" fill="#5e160f"/><rect x="312" y="42" width="10" height="10" fill="#c0392b"/><rect x="312" y="50" width="10" height="2" fill="#8e2318"/><rect x="325" y="45" width="10" height="10" fill="#5e160f"/><rect x="322" y="42" width="10" height="10" fill="#c0392b"/><rect x="322" y="50" width="10" height="2" fill="#8e2318"/><rect x="335" y="45" width="10" height="10" fill="#5e160f"/><rect x="332" y="42" width="10" height="10" fill="#c0392b"/><rect x="332" y="50" width="10" height="2" fill="#8e2318"/><rect x="345" y="45" width="10" height="10" fill="#5e160f"/><rect x="342" y="42" width="10" height="10" fill="#c0392b"/><rect x="342" y="50" width="10" height="2" fill="#8e2318"/><rect x="315" y="55" width="10" height="10" fill="#5e160f"/><rect x="312" y="52" width="10" height="10" fill="#c0392b"/><rect x="312" y="60" width="10" height="2" fill="#8e2318"/><rect x="315" y="65" width="10" height="10" fill="#5e160f"/><rect x="312" y="62" width="10" height="10" fill="#c0392b"/><rect x="312" y="70" width="10" height="2" fill="#8e2318"/><rect x="315" y="75" width="10" height="10" fill="#5e160f"/><rect x="312" y="72" width="10" height="10" fill="#c0392b"/><rect x="312" y="80" width="10" height="2" fill="#8e2318"/><rect x="325" y="75" width="10" height="10" fill="#5e160f"/><rect x="322" y="72" width="10" height="10" fill="#c0392b"/><rect x="322" y="80" width="10" height="2" fill="#8e2318"/><rect x="335" y="75" width="10" height="10" fill="#5e160f"/><rect x="332" y="72" width="10" height="10" fill="#c0392b"/><rect x="332" y="80" width="10" height="2" fill="#8e2318"/><rect x="345" y="75" width="10" height="10" fill="#5e160f"/><rect x="342" y="72" width="10" height="10" fill="#c0392b"/><rect x="342" y="80" width="10" height="2" fill="#8e2318"/><rect x="355" y="75" width="10" height="10" fill="#5e160f"/><rect x="352" y="72" width="10" height="10" fill="#c0392b"/><rect x="352" y="80" width="10" height="2" fill="#8e2318"/></svg></h1>
+    <p class="tag">ESCAPE is a free-to-play PvPvE extraction shooter where you must remain vigilant and stay sharp to survive. You play as an ape who managed to flee one of ApeCorp's high security prisons.</p>
+    <div class="row">
+      <a class="btn solid" href="#" aria-disabled="true" title="The store page opens soon">Wishlist on Meta · soon</a>
+      <a class="btn ghost" href="https://discord.gg/XAM3mVGWkh" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <span class="label">The raid</span>
+      <h2>Loot. Fight. Survive.</h2>
+      <div class="loop">
+        <div><span class="n">01 · Gear up</span><h3>In the prison</h3><p>Your cell is home. Buy guns, armor and attachments at the prison's market with DaMoney, and pick your loadout.</p></div>
+        <div><span class="n">02 · Raid</span><h3>With other players</h3><p>Move like an ape: push off the ground, walls and anything solid to run, jump and climb. Up to 8 players a raid, in parties of up to three.</p></div>
+        <div><span class="n">03 · Extract</span><h3>Or lose it all</h3><p>Make it out and the loot is yours. Go down and you lose what you brought in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="label">Maps</span>
+      <h2>Maps</h2>
+      <div class="maps">
+        <article class="map">
+          <div class="text"><h3>Prison</h3><p class="muted">A social hub where you can meet new friends, purchase gear, and duel other players.</p></div>
+          <div class="shots"><img src="img/prison-yard.jpg" alt="The prison yard and its duel court" loading="lazy"><img src="img/prison-cell.jpg" alt="A prison cell with its computer" loading="lazy"></div>
+        </article>
+        <article class="map">
+          <div class="text"><h3>Forest</h3><p class="muted">Once a thriving town and military operations base is now nearly abandoned. Only ApeCorp security and wildlife live here now.</p></div>
+          <div class="shots"><img src="img/aerial.jpg" alt="Warchester from above, with the church and the woods around it" loading="lazy"><img src="img/warchester-street.jpg" alt="A street in Warchester" loading="lazy"><img src="img/forest-base.jpg" alt="The military base in the Forest" loading="lazy"></div>
+        </article>
+        <article class="map">
+          <div class="text"><h3>Sewers</h3><p class="muted">These dark and eerie sewers tunnels definitely aren't uninhabited. Be careful down here.</p></div>
+          <div class="shots"><img src="img/sewers-vault.jpg" alt="A vault room in the Sewers" loading="lazy"><img src="img/sewers-lamp.jpg" alt="A caged lamp in a Sewers tunnel" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap collapse">
+      <figure><img src="img/mimic.jpg" alt="The Mimic" loading="lazy"></figure>
+      <div>
+        <h2>The Collapse</h2>
+        <p class="muted" style="margin-top:16px">ApeCorp's rise to power caused their own downfall. Experiments gone wrong has caused monsters and anomalies to populate the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <span class="label">Your hideout</span>
+        <h2>Make your cell yours</h2>
+      </div>
+      <div>
+        <p>Move your shelves, hang your guns on the wall, dress a mannequin in your best gear and change the walls and floor. Fill it with everything you carried out.</p>
+        <p class="muted">Take on story quests, daily and weekly contracts, level up, fill the ApeDex and climb the leaderboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <span class="label">Early Access</span>
+        <h2>What's next?</h2>
+      </div>
+      <div>
+        <p>[ESC]APE is playable now and grows with every update: new maps, enemies, quests and weapons.</p>
+        <p class="muted">Every 2-3 months a new season wipes your stash, DaMoney, level, quests and hideout so everyone starts fresh. Cosmetics you buy are kept.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="community">
+    <div class="wrap split">
+      <div>
+        <span class="label">Community</span>
+        <h2>Join the Hunted</h2>
+      </div>
+      <div>
+        <p>Stay up to date on updates, announcements, and chat with other members of the HUNTED.</p>
+        <div class="row" style="margin-top:18px">
+          <a class="btn solid" href="https://discord.gg/XAM3mVGWkh" rel="noopener">Join the Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 ESCAPE STUDIOS LLC</div>
+    <nav aria-label="Legal">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="#" aria-disabled="true">Terms of Service · soon</a>
+    </nav>
+    <div>Support: <span class="mail">escapevr.support@gmail.com</span></div>
+  </div>
+</footer>
+</body>
+</html>
