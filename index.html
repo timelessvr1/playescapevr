@@ -80,6 +80,7 @@ section{padding-block:clamp(56px,9vw,104px)}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 .split p+p{margin-top:14px}
+.reel{display:block;width:100%;aspect-ratio:1920/756;object-fit:cover;margin-top:36px;border-radius:3px;background:#000}
 @media (max-width:760px){.split{grid-template-columns:1fr}}
 
 footer{border-top:1px solid var(--line);padding-block:40px;color:var(--ash);font-size:.95rem}
@@ -160,6 +161,7 @@ footer a:hover{color:var(--sodium)}
         <p class="muted">Take on story quests, daily and weekly contracts, level up, fill the ApeDex and climb the leaderboard.</p>
       </div>
     </div>
+    <div class="wrap"><video class="reel" src="img/hideout.mp4" poster="img/hideout-poster.jpg" autoplay muted loop playsinline aria-label="Five hideouts set up five different ways"></video></div>
   </section>
 
   <section>
