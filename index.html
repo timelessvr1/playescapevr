@@ -73,9 +73,9 @@ section{padding-block:clamp(56px,9vw,104px)}
 @media (max-width:760px){.map,.map:nth-child(even){grid-template-columns:1fr}.map:nth-child(even) .text{order:0}.shots img:first-child{aspect-ratio:3/2}}
 
 /* the collapse */
-.collapse{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
-.collapse figure{margin:0;background:#000;border:1px solid var(--line);border-radius:3px;display:flex;justify-content:center}
-.collapse figure img{max-height:460px;width:auto}
+.collapse{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pair{display:grid;gap:10px}
+.pair img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#000}
 @media (max-width:760px){.collapse{grid-template-columns:1fr}}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
@@ -125,15 +125,15 @@ footer a:hover{color:var(--sodium)}
       <div class="maps">
         <article class="map">
           <div class="text"><h3>Prison</h3><p class="muted">A social hub where you can meet new friends, purchase gear, and duel other players.</p></div>
-          <div class="shots"><img src="img/prison-yard.jpg" alt="The prison yard and its duel court" loading="lazy"><img src="img/prison-cell.jpg" alt="A prison cell with its computer" loading="lazy"></div>
+          <div class="shots"><img src="img/prison-yard.jpg" alt="The prison yard and its duel court" loading="lazy"><img src="img/prison-hall.jpg" alt="The prison hall" loading="lazy"><img src="img/prison-market.jpg" alt="The prison market" loading="lazy"></div>
         </article>
         <article class="map">
           <div class="text"><h3>Forest</h3><p class="muted">Once a thriving town and military operations base is now nearly abandoned. Only ApeCorp security and wildlife live here now.</p></div>
-          <div class="shots"><img src="img/aerial.jpg" alt="Warchester from above, with the church and the woods around it" loading="lazy"><img src="img/warchester-street.jpg" alt="A street in Warchester" loading="lazy"><img src="img/forest-base.jpg" alt="The military base in the Forest" loading="lazy"></div>
+          <div class="shots"><img src="img/forest-town.jpg" alt="Main street in Warchester at sunset" loading="lazy"><img src="img/forest-woods.jpg" alt="The woods" loading="lazy"><img src="img/forest-roadblock.jpg" alt="A military roadblock on the forest road" loading="lazy"></div>
         </article>
         <article class="map">
           <div class="text"><h3>Sewers</h3><p class="muted">These dark and eerie sewers tunnels definitely aren't uninhabited. Be careful down here.</p></div>
-          <div class="shots"><img src="img/sewers-vault.jpg" alt="A vault room in the Sewers" loading="lazy"><img src="img/sewers-lamp.jpg" alt="A caged lamp in a Sewers tunnel" loading="lazy"></div>
+          <div class="shots"><img src="img/sewers-tunnel.jpg" alt="The main sewer tunnel" loading="lazy"><img src="img/sewers-server.jpg" alt="The server room aisle" loading="lazy"><img src="img/sewers-rotunda.jpg" alt="The rotunda under its grate light" loading="lazy"></div>
         </article>
       </div>
     </div>
@@ -141,7 +141,7 @@ footer a:hover{color:var(--sodium)}
 
   <section>
     <div class="wrap collapse">
-      <figure><img src="img/mimic.jpg" alt="The Mimic" loading="lazy"></figure>
+      <div class="pair"><img src="img/collapse-mimic.jpg" alt="The Mimic screaming in the server room" loading="lazy"><img src="img/collapse-roadblock.jpg" alt="A roadblock and abandoned convoy on the forest road" loading="lazy"></div>
       <div>
         <h2>The Collapse</h2>
         <p class="muted" style="margin-top:16px">ApeCorp's rise to power caused their own downfall. Experiments gone wrong has caused monsters and anomalies to populate the world.</p>
